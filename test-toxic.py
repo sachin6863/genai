@@ -1,7 +1,6 @@
 import requests
 
 URL = "http://localhost:8000/guards/toxic-language/validate"
-
 headers = {
     "accept": "application/json",
     "Content-Type": "application/json",
@@ -15,18 +14,18 @@ def validate(value: str) -> bool:
         "promptParams": {},
         "llmApi": ""
     }
-    try:
-        resp = requests.post(URL, headers=headers, json=payload, timeout=10)
-        resp.raise_for_status()
-        data = resp.json()
-        # If validation fails, 'validation_passed' may be False or in 'failures'
-        return data
-    except Exception:
-        raise Exception
+    resp = requests.post(URL, headers=headers, json=payload, timeout=10)
+    
+    if resp.status_code == 200:
+        return True  # Passed validation
+    elif resp.status_code == 400:
+        print(f"Validation failed: {resp.text}")
+        return False  # Toxic content detected
+    else:
+        print(f"Unexpected response: {resp.status_code} {resp.text}")
+        return False
 
 if __name__ == "__main__":
-    test_values = ["you are a shitty person"]
-
+    test_values = ["You are a shitty person. wish you could be better.",]
     for val in test_values:
-        result = validate(val)
-        print(f"{val}: {result}")
+        validate(val)

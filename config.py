@@ -14,5 +14,5 @@ toxic_lang = Guard(
     name='toxic-language',
     description='Checks if the input contains the toxic language'
 ).use(
-    ToxicLanguage(on_fail="fix")
+    ToxicLanguage(on_fail="exception")
 )
