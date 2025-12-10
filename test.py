@@ -30,3 +30,5 @@ if __name__ == "__main__":
     for val in test_values:
         result = validate(val)
         print(f"{val}: {result}")
+
+
